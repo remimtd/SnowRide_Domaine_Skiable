@@ -1,0 +1,32 @@
+# Domaine fictif : 4 points, 5 tronçons. Isolation de sommets et absence de solution.
+# C4 n'est atteignable que par PI2 (depuis C3) et on n'en repart que par R3 (vers C2) :
+#  - fermer PI2 rend C4 inaccessible ;
+#  - fermer R3 fait de C3 et C4 des « pièges » (on y arrive mais on ne peut plus
+#    revenir à l'entrée C1, car la seule sortie de C3 est PI2).
+[DOMAINE]
+Test cas limites
+
+[ZONES]
+Z1;Station
+Z2;Vallon
+
+[POINTS]
+C1;Station;1500;Z1
+C2;Relais;1800;Z1
+C3;Crête;2000;Z1
+C4;Vallon isolé;1400;Z2
+
+[ENTREES]
+C1
+
+[PISTES]
+PI1;Retour station;C2;C1;1200;300;VERTE;PISTE;OUVERT
+PI2;Descente du vallon;C3;C4;2500;600;NOIRE;PISTE;OUVERT
+
+[REMONTEES]
+R1;Téléski Relais;C1;C2;900;TELESKI;240;30;900;OUVERT
+R2;Télésiège Crête;C2;C3;800;TELESIEGE;240;60;1500;OUVERT
+R3;Télécabine du vallon;C4;C2;2000;TELECABINE;420;60;1200;OUVERT
+
+[BORNES]
+B1;C1

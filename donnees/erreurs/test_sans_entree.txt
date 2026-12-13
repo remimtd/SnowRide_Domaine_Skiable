@@ -1,0 +1,15 @@
+# Domaine sans entrée : section [ENTREES] vide -> rejet avec message clair.
+[DOMAINE]
+Sans entrée
+
+[ZONES]
+Z1;Unique
+
+[POINTS]
+P1;Bas;1500;Z1
+P2;Haut;2000;Z1
+
+[ENTREES]
+
+[PISTES]
+PI1;Piste;P2;P1;1000;500;BLEUE;PISTE;OUVERT

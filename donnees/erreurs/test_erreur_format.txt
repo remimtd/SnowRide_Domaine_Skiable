@@ -1,0 +1,19 @@
+# Fichier volontairement erroné : la piste PI2 n'a que 8 champs (etat manquant).
+# Les autres anomalies (longueur -200, doublon, niveau invalide) sont testées
+# séparément par les tests JUnit (TIO-05) car le chargement s'arrête à la 1re erreur.
+[DOMAINE]
+Erreur de format
+
+[ZONES]
+Z1;Unique
+
+[POINTS]
+P1;Bas;1500;Z1
+P2;Haut;2000;Z1
+
+[ENTREES]
+P1
+
+[PISTES]
+PI1;Correcte;P2;P1;1000;500;BLEUE;PISTE;OUVERT
+PI2;Champ manquant;P2;P1;1200;500;ROUGE;PISTE

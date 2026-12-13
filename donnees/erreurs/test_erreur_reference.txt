@@ -1,0 +1,18 @@
+# Fichier volontairement erroné : la piste PI2 référence un point inexistant (P99).
+# Résultat attendu : FormatFichierException (ligne 18, « point inexistant : P99 »)
+[DOMAINE]
+Erreur de référence
+
+[ZONES]
+Z1;Unique
+
+[POINTS]
+P1;Bas;1500;Z1
+P2;Haut;2000;Z1
+
+[ENTREES]
+P1
+
+[PISTES]
+PI1;Correcte;P2;P1;1000;500;BLEUE;PISTE;OUVERT
+PI2;Vers nulle part;P2;P99;1000;500;BLEUE;PISTE;OUVERT

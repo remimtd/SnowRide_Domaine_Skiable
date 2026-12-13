@@ -1,0 +1,5 @@
+# Comptes du personnel (mots de passe en clair : simplification de la simulation)
+[COMPTES]
+# identifiant;mot de passe;role
+admin;admin123;ADMINISTRATEUR
+gestion;gest123;GESTIONNAIRE

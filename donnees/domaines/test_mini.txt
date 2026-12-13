@@ -1,0 +1,31 @@
+# Domaine fictif minimal : 3 points, 5 tronçons. Dijkstra vérifiable à la main.
+# P3 -> P1 en DUREE : PI3 seule (360 s) bat PI1 + PI2 (180 + 216 = 396 s)
+# P3 -> P1 en DISTANCE : PI1 + PI2 (1000 + 900 = 1900 m) bat PI3 (2500 m)
+[DOMAINE]
+Test mini
+
+[ZONES]
+Z1;Unique
+
+[POINTS]
+P1;Bas;1500;Z1
+P2;Milieu;1800;Z1
+P3;Haut;2100;Z1
+
+[ENTREES]
+P1
+
+[PISTES]
+PI1;Haut-Milieu;P3;P2;1000;300;BLEUE;PISTE;OUVERT
+PI2;Milieu-Bas;P2;P1;900;300;VERTE;PISTE;OUVERT
+PI3;Directe;P3;P1;2500;600;ROUGE;PISTE;OUVERT
+
+[REMONTEES]
+R1;Télésiège Haut;P1;P3;1800;TELESIEGE;300;60;1500;OUVERT
+R2;Téléski Milieu;P1;P2;900;TELESKI;200;40;800;OUVERT
+
+[SERVICES]
+S1;Sanitaires;P1;SANITAIRES;OUVERT
+
+[BORNES]
+B1;P1

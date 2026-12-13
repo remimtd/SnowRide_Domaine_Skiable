@@ -1,0 +1,82 @@
+
+## TestsUnitairesTest
+  [OK]    TU-01 DomaineSkiable : ajout et récupération des sommets, éléments et entrées
+  [OK]    TU-02 Point : listes d'adjacence sortants / entrants
+  [OK]    TU-03 Zone, Service, Borne : rattachement aux sommets
+  [OK]    TU-04 ElementDomaine : changement d'état (pistes, remontées, services)
+  [OK]    TU-05 Piste + Parametres : getPoids selon le critère et la vitesse du niveau
+  [OK]    TU-06 Remontee : getPoids et gestion de la capacité
+  [OK]    TU-07 Criteres : filtrage par état, niveau et type de remontée
+  [OK]    TU-08 Trajet : durée, distance, nombre de descentes et remontées
+  [OK]    TU-09 ResultatAccessibilite, CircuitDamage, IndicateurSaturation : lecture des valeurs
+  [OK]    TU-10 Utilisateurs : hiérarchie et authentification verifierMDP
+  [OK]    TU-11 FormatFichierException : conservation du fichier, de la ligne et du motif
+
+## TestsChargementTest
+  [OK]    TIO-01 ChargeurParametres : vitesses par niveau
+  [OK]    TIO-02 ChargeurComptes : comptes du personnel
+  [OK]    TIO-03 ChargeurDomaine : chargement de foret_blanche_risoul.txt
+  [OK]    TIO-04 ChargeurDomaine : rejet d'un identifiant inexistant (P99)
+  [OK]    TIO-05 ChargeurDomaine : rejet d'erreurs de format et de valeurs
+  [OK]    TIO-06 SauvegardeDomaine : sauvegarde puis rechargement conservent l'état
+
+## TestsAlgorithmesTest
+  [OK]    TA-01 Dijkstra : P2 → P1, critère DUREE, tous niveaux = PI2 (270 s)
+  [OK]    TA-02 Dijkstra : filtre VERTE uniquement = PI1 (432 s)
+  [OK]    TA-01b Dijkstra (test_mini) : DUREE → PI3 360 s ; DISTANCE → PI1+PI2 1900 m
+  [OK]    TA-01c Dijkstra (multigraphe) : choisit le bon arc parallèle
+  [OK]    TA-03 RechercheParcours : boucle depuis P1, ≥ 1 descente, max 15 min = R1 + PI2 (690 s)
+  [OK]    TA-03b RechercheParcours (multigraphe et cycles) : boucles avec arcs parallèles
+  [OK]    TA-04 AnalyseAccessibilite : fermeture de PI8 → P6 inaccessible
+  [OK]    TA-04b AnalyseAccessibilite (cas limites) : point piège quand R3 est fermée
+  [OK]    TA-05 PostierChinois (entretien) : tournée PI1, PI2 depuis P1 par plus proche voisin
+  [OK]    TA-06 FlotMaximal et AnalyseSaturation : flot P1 → P4 = 1800 pers/h, goulot R3
+
+## TestsIntegrationTest
+  [OK]    TI-01 ChargeurDomaine → DomaineSkiable → Dijkstra → Trajet : P2 → P1
+  [OK]    TI-02 Dijkstra → Trajet mêlant pistes et remontées : P1 → P6
+  [OK]    TI-03 Session → ControleurUsager → Dijkstra → VueConsole (borne B1)
+  [OK]    TI-04 ControleurUsager → RechercheParcours → VueConsole : boucle depuis P1, 15 min
+  [OK]    TI-05 Poste gestionnaire + borne B1 partagent le même domaine
+  [OK]    TI-06 ControleurGestionnaire → AnalyseAccessibilite : confirmation avant de fermer PI8
+  [OK]    TI-07 Fermeture sur le poste → recherche sur B1 : « aucun itinéraire » et critère bloquant
+  [OK]    TI-08 ControleurAdministrateur → ChargeurDomaine → Application : plusieurs domaines
+  [OK]    TI-09 Exception de fichier interceptée par le contrôleur : message, aucun domaine ajouté
+  [OK]    TI-10 Contrôleurs indépendants de la vue concrète (fausse vue)
+
+## TestsFonctionnelsTest
+  [OK]    UC3 principal : fermeture de PI2 ; état identique → avertissement
+  [OK]    UC3 fermeture qui isole : PI8 → P6 inaccessible, confirmation demandée
+  [OK]    UC4 : simulation PI8 → P6 inaccessible, PI8 reste ouvert ; PI4 → aucun impact
+  [OK]    UC5 : chargement valide (résumé) puis fichier incohérent (rejet)
+  [OK]    UC6 : filtre pistes BLEUE → PI2, PI5, PI7, PI8 ; filtre FERME → aucun élément
+  [OK]    UC1 principal : P2 → P1, durée, tous niveaux → PI2, 270 s, 1500 m
+  [OK]    UC1 point inconnu : départ « P9 » → message et nouvelle saisie
+  [OK]    UC1 aucune solution : P1 → P6 en VERTE seulement → critère bloquant niveau
+  [OK]    UC2 principal : boucle depuis P1, 15 min → R1+PI2 (690 s) puis R1+PI1 (852 s)
+  [OK]    UC2 aucune boucle exacte : max 10 min → message + boucle la plus proche R1+PI2 (690 s)
+
+## TestsEtatEtCasLimitesTest
+  [OK]    7.3 fermer les services : consultation modifiée, itinéraires inchangés
+  [OK]    7.1 fermer PI2 → P2→P1 par PI1 (432 s) ; rouvrir → PI2 (270 s)
+  [OK]    7.1 fermer PI1 et PI2 → contournement R2 + PI4 (660 s, 3700 m)
+  [OK]    7.1 fermer PI1, PI2 et PI4 → aucun itinéraire P2 → P1
+  [OK]    7.1 fermer PI8 puis la rouvrir : P1 → P6 impossible puis 1752 s
+  [OK]    7.1 fermer PI2 → une seule boucle depuis P1 en 15 min : R1 + PI1 (852 s)
+  [OK]    7.2 fermer R1 → P2..P6 inaccessibles et aucun itinéraire P1 → P2
+  [OK]    7.2 fermer R3 → P4, P5, P6 inaccessibles ; P3 reste accessible
+  [OK]    7.2 fermer R2 → P2 → P3 passe de 300 s à R3 + PI5 = 522 s
+  [OK]    7.2 fermer R5 → P1 → P6 inchangé (1752 s)
+  [OK]    8.1 type de remontée interdit : P1 → P2 en TELESKI seulement → critère type
+  [OK]    8.1 tout est fermé → aucun itinéraire P2 → P1
+  [OK]    8.1 boucle impossible depuis P6 en 15 min → plus proche : R5 + PI8 (1200 s)
+  [OK]    8.2 départ = arrivée → trajet vide (0 s, 0 m)
+  [OK]    8.2 durée max 0 → aucun parcours, message explicite
+  [OK]    8.2 fermeture d'un élément inexistant « PI11 » → « élément inconnu »
+  [OK]    8.3 choix hors menu « 99 », texte « abc », saisie vide → redemandés
+  [OK]    8.4 fichier absent → « fichier introuvable », le programme continue
+  [OK]    8.4 fichier vide → rejet avec message clair
+  [OK]    8.4 domaine sans entrée → message d'erreur clair
+  [OK]    8.4 mauvais mot de passe gestionnaire → accès refusé
+
+Total : 68 réussis, 0 échoués

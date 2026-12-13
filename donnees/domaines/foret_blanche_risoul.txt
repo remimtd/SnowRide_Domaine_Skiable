@@ -1,0 +1,59 @@
+# =====================================================================
+# Domaine réel simplifié : Risoul - La Forêt Blanche (livrable 4, figure 2)
+# 3 zones, 6 points, 9 pistes, 5 remontées, 4 services, 3 bornes
+# Unités : longueurs et altitudes en m, durées en s, capacités en pers/h
+# =====================================================================
+[DOMAINE]
+Risoul - La Forêt Blanche
+
+[ZONES]
+# idZone;nom
+Z1;Risoul 1850
+Z2;Homme de Pierre
+Z3;Liaison Vars
+
+[POINTS]
+# idPoint;nom;altitude;idZone
+P1;Risoul 1850;1850;Z1
+P2;Peyrefolle;2100;Z1
+P3;Homme de Pierre;2300;Z2
+P4;Plate Nonne;2560;Z2
+P5;Chabrières;2450;Z3
+P6;Vars Claux;1850;Z3
+
+[ENTREES]
+# idPoint (fronts de neige)
+P1
+
+[PISTES]
+# idPiste;nom;idOrigine;idDestination;longueur;denivele;niveau;type;etat
+PI1;Les Mélézets;P2;P1;1800;250;VERTE;PISTE;OUVERT
+PI2;La Forêt;P2;P1;1500;250;BLEUE;PISTE;OUVERT
+PI3;Les Rochers;P3;P2;1250;200;ROUGE;PISTE;OUVERT
+PI4;Homme de Pierre;P3;P1;3000;450;NOIRE;PISTE;OUVERT
+PI5;La Plate;P4;P3;900;260;BLEUE;PISTE;OUVERT
+PI6;Le Grand Pré;P4;P2;2000;460;ROUGE;PISTE;OUVERT
+PI7;Les Chabrières;P4;P5;1400;110;BLEUE;PISTE;OUVERT
+PI8;Liaison Vars;P5;P6;4000;600;BLEUE;LIAISON;OUVERT
+PI9;Retour Risoul;P5;P2;1500;350;ROUGE;PISTE;OUVERT
+
+[REMONTEES]
+# idRemontee;nom;idOrigine;idDestination;longueur;type;dureeTrajet;attenteMoyenne;capacite;etat
+R1;Télésiège de Peyrefolle;P1;P2;1500;TELESIEGE;300;120;2000;OUVERT
+R2;Téléski Homme de Pierre;P2;P3;700;TELESKI;240;60;900;OUVERT
+R3;Télécabine Plate Nonne;P2;P4;1400;TELECABINE;270;90;1800;OUVERT
+R4;Téléski des Chabrières;P5;P4;800;TELESKI;200;60;1000;OUVERT
+R5;Télécabine de Vars;P6;P5;2200;TELECABINE;360;120;2400;OUVERT
+
+[SERVICES]
+# idService;nom;idPoint;type;etat
+S1;Sanitaires du front de neige;P1;SANITAIRES;OUVERT
+S2;Poste de secours Peyrefolle;P2;POSTE_SECOURS;OUVERT
+S3;Restaurant Homme de Pierre;P3;RESTAURANT;OUVERT
+S4;Salle hors-sac Risoul;P1;SALLE_HORS_SAC;OUVERT
+
+[BORNES]
+# idBorne;idPoint
+B1;P1
+B2;P3
+B3;P5

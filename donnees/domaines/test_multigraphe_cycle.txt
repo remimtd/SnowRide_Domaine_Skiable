@@ -1,0 +1,37 @@
+# Domaine fictif : 4 points, 9 tronçons. Arcs parallèles (multigraphe) et cycles.
+# A1 -> A2 : deux remontées parallèles (R1 télésiège, R2 téléski)
+# A2 -> A1 : deux pistes parallèles (PI1 verte, PI2 rouge)
+[DOMAINE]
+Test multigraphe et cycles
+
+[ZONES]
+Z1;Bas
+Z2;Haut
+
+[POINTS]
+A1;Village;1500;Z1
+A2;Plateau;1800;Z1
+A3;Col;2000;Z2
+A4;Sommet;2200;Z2
+
+[ENTREES]
+A1
+
+[PISTES]
+PI1;Verte du plateau;A2;A1;1500;300;VERTE;PISTE;OUVERT
+PI2;Rouge du plateau;A2;A1;1000;300;ROUGE;PISTE;OUVERT
+PI3;Bleue du sommet;A4;A2;1600;400;BLEUE;PISTE;OUVERT
+PI4;Noire du col;A4;A3;600;200;NOIRE;SNOWPARK;OUVERT
+PI5;Bleue du col;A3;A1;2000;500;BLEUE;PISTE;OUVERT
+
+[REMONTEES]
+R1;Télésiège Plateau;A1;A2;1000;TELESIEGE;240;60;2000;OUVERT
+R2;Téléski Plateau;A1;A2;1000;TELESKI;300;30;900;OUVERT
+R3;Télécabine Sommet;A2;A4;1500;TELECABINE;300;90;1800;OUVERT
+R4;Téléski Col;A3;A4;700;TELESKI;200;30;800;OUVERT
+
+[SERVICES]
+S1;Restaurant du sommet;A4;RESTAURANT;OUVERT
+
+[BORNES]
+B1;A1

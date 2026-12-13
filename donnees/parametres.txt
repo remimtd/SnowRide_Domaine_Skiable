@@ -1,0 +1,11 @@
+# Paramètres communs à tous les domaines
+[VITESSES]
+# niveau;vitesse moyenne en km/h (durée d'une piste = longueur / vitesse)
+VERTE;15
+BLEUE;20
+ROUGE;25
+NOIRE;30
+
+[GENERAL]
+# fréquentation horaire estimée du domaine (pers/h), pour l'analyse de saturation
+frequentation;3000

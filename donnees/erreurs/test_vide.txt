@@ -1,0 +1,1 @@
+# Fichier sans aucune section : doit être rejeté (« fichier vide »).
